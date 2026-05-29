@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Thizya 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(160deg, #a8d8f0 0%, #c9ecff 50%, #e8f7ff 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #2c3e50;
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.hero-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  color: #1a5276;
+  line-height: 1.15;
+  margin-bottom: 6px;
+  text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+}
+
+.hero-name {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 700;
+  color: #2980b9;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.hero-sub {
+  font-size: 0.97rem;
+  color: #555;
+  max-width: 520px;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+/* ========== CAKE ========== */
+.cake-wrap {
+  margin: 18px 0 10px;
+}
+
+.candle-flame {
+  animation: flicker 0.28s infinite alternate;
+  transform-origin: center bottom;
+}
+@keyframes flicker {
+  from { transform: scaleX(1) scaleY(1); opacity: 1; }
+  to   { transform: scaleX(0.8) scaleY(1.15); opacity: 0.85; }
+}
+
+/* ========== COUNTDOWN / TIMER ========== */
+.countdown-box {
+  background: rgba(255,255,255,0.6);
+  border-radius: 50px;
+  padding: 10px 28px;
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1a5276;
+  backdrop-filter: blur(4px);
+}
+
+/* Birthday live timer */
+.timer-box {
+  background: linear-gradient(135deg, #fff9c4, #fff3e0);
+  border: 2px solid #ffe082;
+  border-radius: 20px;
+  padding: 14px 28px;
+  display: inline-block;
+  margin-bottom: 12px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(255,193,7,0.3);
+}
+.timer-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e65100;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.timer-digits {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  font-weight: 700;
+  color: #bf360c;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+.timer-sub {
+  font-size: 0.72rem;
+  color: #e65100;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+/* ========== BUTTONS ========== */
+.btn-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.btn {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 50px;
+  background: white;
+  color: #2980b9;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, background .2s, box-shadow .2s;
+  box-shadow: 0 4px 18px rgba(41,128,185,0.22);
+  font-family: 'Poppins', sans-serif;
+}
+.btn:hover { transform: scale(1.06); background: #eaf6ff; box-shadow: 0 6px 24px rgba(41,128,185,0.3); }
+.btn:active { transform: scale(0.97); }
+
+/* ========== SECTIONS ========== */
+.section {
+  display: none;
+  padding: 28px 16px 50px;
+  max-width: 820px;
+  margin: 0 auto;
+  animation: fadein .55s cubic-bezier(.22,.68,0,1.2);
+}
+.section.active { display: block; }
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card {
+  background: rgba(255,255,255,0.92);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(41,128,185,0.14);
+  margin-bottom: 22px;
+  backdrop-filter: blur(6px);
+}
+
+.card h2 {
+  font-size: 1.45rem;
+  color: #1a5276;
+  margin-bottom: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ========== LETTER ========== */
+.letter-body {
+  font-size: 0.96rem;
+  line-height: 1.95;
+  color: #2c3e50;
+  white-space: pre-line;
+  border-left: 4px solid #85c1e9;
+  padding-left: 18px;
+}
+
+/* ========== GALLERY ========== */
+.slideshow {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #cce5f5;
+  width: 100%;
+  height: 520px;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .75s ease;
+  font-size: 5.5rem;
+}
+.slide.active { opacity: 1; }
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.slide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.slide-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(41,128,185,0.25);
+  transition: background .3s, transform .3s;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+.slide-dot.active { background: #2980b9; transform: scale(1.25); }
+
+.slide-arrow {
+  background: rgba(255,255,255,0.7);
+  border: none;
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background .2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.slide-arrow:hover { background: white; }
+
+/* ========== FOOTER ========== */
+.page-footer {
+  text-align: center;
+  padding: 24px 20px 50px;
+  font-size: 0.97rem;
+  color: #1a5276;
+  font-weight: 600;
+  line-height: 2.1;
+}
+
+/* ========== CONFETTI ========== */
+.confetti-piece {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+@keyframes confetti-fall {
+  0%   { opacity: 1; transform: var(--tx) translateY(0) rotateX(0deg) rotateZ(0deg); }
+  85%  { opacity: 1; }
+  100% { transform: var(--tx) translateY(112vh) rotateX(var(--rx)) rotateZ(var(--rz)); opacity: 0; }
+}
+@keyframes confetti-sway {
+  0%,100% { margin-left: 0px; }
+  33%      { margin-left: 28px; }
+  66%      { margin-left: -28px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musik" loop>
+  <source src="monokrom.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-title">🎂 Happy Birthday 🎂</div>
+  <div class="hero-name">Thizya Tri Frima 🎉</div>
+  <p class="hero-sub">Semoga hari spesial ini membawa banyak kebahagiaan dan kenangan indah.</p>
+
+  <!-- CAKE SVG -->
+  <div class="cake-wrap">
+    <svg width="230" height="205" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg">
+      <!-- shadow -->
+      <ellipse cx="115" cy="185" rx="82" ry="11" fill="rgba(0,0,0,0.1)"/>
+      <!-- bottom tier -->
+      <rect x="30" y="132" width="170" height="52" rx="14" fill="#f9c6d0"/>
+      <rect x="30" y="132" width="170" height="18" rx="14" fill="#f5a7bb"/>
+      <!-- frosting drips bottom -->
+      <ellipse cx="50" cy="132" rx="11" ry="7" fill="white" opacity="0.9"/>
+      <ellipse cx="82" cy="130" rx="9" ry="7" fill="white" opacity="0.9"/>
+      <ellipse cx="115" cy="129" rx="11" ry="7" fill="white" opacity="0.9"/>
+      <ellipse cx="150" cy="130" rx="9" ry="7" fill="white" opacity="0.9"/>
+      <ellipse cx="180" cy="132" rx="10" ry="7" fill="white" opacity="0.9"/>
+      <!-- dots bottom tier -->
+      <circle cx="60"  cy="156" r="5" fill="#ff7eb3"/>
+      <circle cx="92"  cy="152" r="4" fill="#ffca3a"/>
+      <circle cx="115" cy="154" r="5" fill="#6bccf5"/>
+      <circle cx="140" cy="152" r="4" fill="#ff7eb3"/>
+      <circle cx="168" cy="154" r="5" fill="#a29bfe"/>
+      <!-- top tier -->
+      <rect x="55" y="90" width="120" height="48" rx="13" fill="#fce4ec"/>
+      <rect x="55" y="90" width="120" height="16" rx="13" fill="#f8bbd0"/>
+      <!-- frosting drips top -->
+      <ellipse cx="68"  cy="90" rx="9" ry="6" fill="white" opacity="0.9"/>
+      <ellipse cx="98"  cy="88" rx="8" ry="6" fill="white" opacity="0.9"/>
+      <ellipse cx="128" cy="88" rx="9" ry="6" fill="white" opacity="0.9"/>
+      <ellipse cx="162" cy="90" rx="8" ry="6" fill="white" opacity="0.9"/>
+      <!-- star decorations -->
+      <text x="72"  y="122" font-size="13" text-anchor="middle">⭐</text>
+      <text x="115" y="120" font-size="13" text-anchor="middle">✨</text>
+      <text x="158" y="122" font-size="13" text-anchor="middle">⭐</text>
+      <!-- candle 1 yellow -->
+      <rect x="76" y="60" width="13" height="33" rx="4" fill="#ffe066"/>
+      <rect x="76" y="58" width="13" height="7"  rx="3" fill="#ffd700"/>
+      <line x1="82" y1="58" x2="82" y2="52" stroke="#aaa" stroke-width="1.5"/>
+      <ellipse cx="82" cy="49" rx="7"  ry="10" fill="#ff9800" class="candle-flame" style="animation-delay:0s"/>
+      <ellipse cx="82" cy="50" rx="4"  ry="6"  fill="#ffe066" class="candle-flame" style="animation-delay:.08s"/>
+      <!-- candle 2 pink -->
+      <rect x="103" y="55" width="13" height="37" rx="4" fill="#f48fb1"/>
+      <rect x="103" y="53" width="13" height="7"  rx="3" fill="#ec407a"/>
+      <line x1="109" y1="53" x2="109" y2="47" stroke="#aaa" stroke-width="1.5"/>
+      <ellipse cx="109" cy="44" rx="7"  ry="10" fill="#ff9800" class="candle-flame" style="animation-delay:.05s"/>
+      <ellipse cx="109" cy="45" rx="4"  ry="6"  fill="#ffe066" class="candle-flame" style="animation-delay:.13s"/>
+      <!-- candle 3 blue -->
+      <rect x="131" y="60" width="13" height="33" rx="4" fill="#80deea"/>
+      <rect x="131" y="58" width="13" height="7"  rx="3" fill="#26c6da"/>
+      <line x1="137" y1="58" x2="137" y2="52" stroke="#aaa" stroke-width="1.5"/>
+      <ellipse cx="137" cy="49" rx="7"  ry="10" fill="#ff9800" class="candle-flame" style="animation-delay:.03s"/>
+      <ellipse cx="137" cy="50" rx="4"  ry="6"  fill="#ffe066" class="candle-flame" style="animation-delay:.1s"/>
+    </svg>
+  </div>
+
+  <!-- COUNTDOWN / TIMER (diganti JS) -->
+  <div id="display-area"></div>
+
+  <div class="btn-row">
+    <button class="btn" onclick="bukaKado()">🎁 Buka Kado</button>
+    <button class="btn" onclick="bukaSurat()">💌 Buka Surat</button>
+  </div>
+</section>
+
+<!-- ===== KADO SECTION ===== -->
+<section id="sec-kado" class="section">
+  <div class="card">
+    <h2>📸 Galeri Kenangan</h2>
+    <div class="slideshow" id="slideshow">
+      <div class="slide active"><img src="foto 1.jpeg" alt="Foto 1" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5.5rem\'>🩵</div>'"></div>
+      <div class="slide"><img src="foto 2.jpeg" alt="Foto 2" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5.5rem\'>🎀</div>'"></div>
+      <div class="slide"><img src="foto 3.jpeg" alt="Foto 3" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5.5rem\'>🌸</div>'"></div>
+      <div class="slide"><img src="foto 4.jpeg" alt="Foto 4" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5.5rem\'>✨</div>'"></div>
+      <div class="slide"><img src="foto 5.jpeg" alt="Foto 5" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5.5rem\'>🎊</div>'"></div>
+      <div class="slide"><img src="foto 6.jpeg" alt="Foto 6" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5.5rem\'>💙</div>'"></div>
+      <div class="slide"><img src="foto 7.jpeg" alt="Foto 7" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5.5rem\'>🌟</div>'"></div>
+      <div class="slide"><img src="foto 8.jpeg" alt="Foto 8" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5.5rem\'>🎈</div>'"></div>
+      <div class="slide"><img src="foto 9.jpeg" alt="Foto 9" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5.5rem\'>💫</div>'"></div>
+    </div>
+    <div class="slide-nav" id="slide-nav"></div>
+  </div>
+
+  <div class="page-footer">
+    🎉 Selamat Ulang Tahun 🎉<br>
+    Semoga hari-harimu selalu dipenuhi kebahagiaan, kesehatan, dan kesuksesan.<br>
+    "Di antara tugas, deadline, dan perjuangan meraih cita-cita, jangan lupa untuk menikmati setiap momen bahagia."<br>" 
+    "Selamat ulang tahun dan tetaplah bersinar seperti sekarang. 🩵✨"
+  </div>
+</section>
+
+<!-- ===== SURAT SECTION ===== -->
+<section id="sec-surat" class="section">
+  <div class="card" style="border-top: 5px solid #85c1e9;">
+    <h2>💌 Surat Untuk Thizya</h2>
+    <div class="letter-body">🎂 Happy Birthday, Thizya Tri Frima! 🎂
+
+Today is all about celebrating someone truly special. 🩵
+
+Selamat ulang tahun! Semoga di usia yang baru ini kamu selalu diberikan kesehatan, kebahagiaan, dan kemudahan dalam setiap langkah yang kamu jalani. Terima kasih karena sudah menjadi teman yang baik, selalu membawa energi positif, dan mampu membuat suasana menjadi lebih menyenangkan dengan senyum dan semangatmu.
+
+I hope this new chapter of your life brings you endless happiness, exciting opportunities, and beautiful memories that you'll cherish forever. May every dream you're working for slowly become a reality, and may every challenge you face make you even stronger and wiser.
+
+Tetap semangat menjalani kuliah, jangan pernah meragukan kemampuanmu sendiri, dan jangan takut untuk bermimpi besar. You are capable of achieving more than you think, and I truly believe that many wonderful things are waiting for you in the future.
+
+Thank you for all the laughs, the memories, and the kindness you've shared. Semoga tahun ini menjadi salah satu tahun terbaik dalam hidupmu, dipenuhi orang-orang baik, pengalaman yang berharga, dan hal-hal yang membuatmu semakin bahagia.
+
+So today, smile a little wider, laugh a little louder, and enjoy every moment of your special day. Because you deserve all the happiness in the world. ✨
+
+Happy Birthday, Thizya! 🎉🎂🥳
+
+May your days always be filled with joy, love, success, and countless reasons to smile. Never stop being the amazing person that you are.
+
+🩵 Best Wishes Always 🩵
+
+— From Your Friend</div>
+  </div>
+</section>
+
+<script>
+// =========================================================
+// COUNTDOWN / LIVE TIMER
+// Logic:
+//   - Sebelum 30 Mei 2026 00:00:00 → tampilkan hitung mundur (X hari Y jam Z menit)
+//   - Tepat 30 Mei 2026 00:00:00 ke atas → tampilkan live timer berjalan 00:00:00
+// =========================================================
+
+const BIRTHDAY = new Date("2026-05-30T00:00:00");
+let timerStart = null;   // kapan timer mulai (saat halaman dibuka setelah ulang tahun)
+let timerInterval = null;
+
+function pad(n){ return String(n).padStart(2, '0'); }
+
+function renderCountdown(diff){
+  const days  = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const mins  = Math.floor((diff % (1000*60*60)) / (1000*60));
+  const secs  = Math.floor((diff % (1000*60)) / 1000);
+  document.getElementById('display-area').innerHTML =
+    '<div class="countdown-box">⏳ ' + days + ' hari ' + pad(hours) + 'j ' + pad(mins) + 'm ' + pad(secs) + 'd lagi</div>';
+}
+
+function renderTimer(elapsed){
+  const h = Math.floor(elapsed / 3600);
+  const m = Math.floor((elapsed % 3600) / 60);
+  const s = elapsed % 60;
+  const html = `
+    <div class="timer-box">
+      <div class="timer-label">🎂 Sudah merayakan selama</div>
+      <div class="timer-digits">${pad(h)}:${pad(m)}:${pad(s)}</div>
+      <div class="timer-sub">jam sejak ulang tahun dimulai 🩵</div>
+    </div>`;
+  document.getElementById('display-area').innerHTML = html;
+}
+
+function tick(){
+  const now = new Date();
+  const diff = BIRTHDAY - now;
+  if(diff > 0){
+    // masih sebelum ulang tahun
+    if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+    renderCountdown(diff);
+  } else {
+    // sudah ulang tahun — jalankan timer naik
+    if(!timerStart) timerStart = Date.now() + diff; // mundurkan start sesuai selisih lewat
+    const elapsed = Math.floor((Date.now() - timerStart) / 1000);
+    renderTimer(elapsed < 0 ? 0 : elapsed);
+  }
+}
+
+tick();
+setInterval(tick, 1000);
+
+// =========================================================
+// SLIDESHOW
+// =========================================================
+const slides = document.querySelectorAll('.slide');
+const navEl  = document.getElementById('slide-nav');
+let cur = 0;
+
+// buat tombol prev/next dan dots
+const prev = document.createElement('button');
+prev.className = 'slide-arrow'; prev.textContent = '‹';
+prev.onclick = () => goSlide(cur - 1);
+navEl.appendChild(prev);
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'slide-dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goSlide(i);
+  navEl.appendChild(d);
+});
+
+const next = document.createElement('button');
+next.className = 'slide-arrow'; next.textContent = '›';
+next.onclick = () => goSlide(cur + 1);
+navEl.appendChild(next);
+
+const dots = navEl.querySelectorAll('.slide-dot');
+
+function goSlide(n){
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+}
+
+setInterval(() => goSlide(cur + 1), 3200);
+
+// =========================================================
+// BUKA KADO & SURAT
+// =========================================================
+function bukaKado(){
+  const mus = document.getElementById('musik');
+  mus.currentTime = 24;
+  mus.play().catch(()=>{});
+  const kadoEl  = document.getElementById('sec-kado');
+  const suratEl = document.getElementById('sec-surat');
+  suratEl.classList.remove('active');
+  kadoEl.classList.add('active');
+  kadoEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  spawnHearts();
+}
+
+function bukaSurat(){
+  const suratEl = document.getElementById('sec-surat');
+  const kadoEl  = document.getElementById('sec-kado');
+  kadoEl.classList.remove('active');
+  suratEl.classList.add('active');
+  suratEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// =========================================================
+// CONFETTI KERTAS WARNA-WARNI
+// =========================================================
+function spawnHearts(){
+  const colors = [
+    '#ff6b9d','#ffd93d','#6bcb77','#4d96ff','#ff9f43',
+    '#a29bfe','#fd79a8','#00cec9','#e17055','#74b9ff',
+    '#55efc4','#fdcb6e','#e84393','#0984e3','#00b894',
+    '#ff4757','#eccc68','#1e90ff','#2ed573','#ff6348'
+  ];
+  const shapes = ['rect','strip','square','circle'];
+
+  function spawnBatch(count, delayBetween){
+    for(let i = 0; i < count; i++){
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        const shape = shapes[Math.floor(Math.random() * shapes.length)];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const color2 = colors[Math.floor(Math.random() * colors.length)];
+        const size = 6 + Math.random() * 10;
+        const dur = 1.4 + Math.random() * 1.8;
+        const swayDur = 0.5 + Math.random() * 0.8;
+        const tx = (Math.random() * 160 - 80) + 'px';
+        const rx = (720 + Math.random() * 1080) + 'deg';
+        const rz = (360 + Math.random() * 720) + 'deg';
+
+        el.style.left = (Math.random() * 105) + '%';
+        el.style.setProperty('--tx', 'translateX(' + tx + ')');
+        el.style.setProperty('--rx', rx);
+        el.style.setProperty('--rz', rz);
+        el.style.animation =
+          'confetti-fall ' + dur + 's ease-in forwards,' +
+          'confetti-sway ' + swayDur + 's ease-in-out infinite';
+
+        if(shape === 'strip'){
+          el.style.width  = Math.max(3, size * 0.3) + 'px';
+          el.style.height = (size * 4) + 'px';
+          el.style.background = 'linear-gradient(180deg,' + color + ',' + color2 + ')';
+          el.style.borderRadius = '1px';
+        } else if(shape === 'circle'){
+          el.style.width  = size + 'px';
+          el.style.height = size + 'px';
+          el.style.background = color;
+          el.style.borderRadius = '50%';
+        } else if(shape === 'square'){
+          el.style.width  = size + 'px';
+          el.style.height = size + 'px';
+          el.style.background = color;
+          el.style.borderRadius = '2px';
+        } else {
+          el.style.width  = size + 'px';
+          el.style.height = (size * 2) + 'px';
+          el.style.background = color;
+          el.style.borderRadius = '2px';
+        }
+        el.style.opacity = (0.75 + Math.random() * 0.25).toString();
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), (dur + 0.3) * 1000);
+      }, i * delayBetween);
+    }
+  }
+
+  // Ledakan awal langsung banyak
+  spawnBatch(200, 8);
+  // Gelombang kedua
+  setTimeout(() => spawnBatch(150, 6), 400);
+  // Gelombang ketiga hujan terus
+  setTimeout(() => spawnBatch(150, 10), 900);
+  // Gelombang keempat penutup
+  setTimeout(() => spawnBatch(100, 12), 1600);
+}
+</script>
+</body>
+</html>
